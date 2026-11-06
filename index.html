@@ -212,6 +212,9 @@ select{font:inherit;font-size:16px;color:inherit}
 .rrow .ric{font-family:var(--display);font-size:24px;letter-spacing:.5px;min-width:3.4em;line-height:1}
 .rrow .rnm{flex:1;min-width:0;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grip{flex:none;width:48px;height:44px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:8px;color:var(--muted);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rdel{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:15px;cursor:pointer}
+.rdel:hover{color:#e5484d;border-color:#e5484d}
+#editAdd{margin:4px 0 14px}
 .rrow.dragging{z-index:6;border-color:var(--amber);box-shadow:0 10px 26px rgba(0,0,0,.6);background:#161c29}
 .rrow.dragging .grip{cursor:grabbing;color:var(--amber);border-color:var(--amber)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -444,13 +447,14 @@ details.fold>*:not(summary){margin-bottom:10px}
     </div>
   </div>
 
-  <div class="version">TAF Timeline v1.25</div>
+  <div class="version">TAF Timeline v1.27</div>
 </div>
 
 <div class="wrap" id="editView" hidden>
   <div class="page-h"><h2>Edit aerodromes</h2><span class="grow1"></span><button class="btn small" id="arrBtn" aria-haspopup="true" aria-expanded="false">Arrange by</button><button class="btn primary small" id="editDone">Done</button></div>
   <div class="arrmenu" id="arrMenu" hidden role="menu"><button role="menuitem" data-arr="ns">North to south</button><button role="menuitem" data-arr="dist">Distance from my position</button></div>
   <div id="editList"></div>
+  <div id="editAdd"></div>
   <div class="sec">Cards</div>
   <div class="cardbtns"><button class="btn small" id="colAll">Collapse all</button><button class="btn small" id="expAll">Expand all</button></div>
   <div class="sec">Save this list as a group</div>
@@ -2354,6 +2358,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     for (const id of list) {
       const nm = (data.stations[id] && data.stations[id].name) || (AERO_DATA.ap[id] && AERO_DATA.ap[id].n) || '';
       h += '<div class="rrow" data-id="' + id + '"><span class="ric">' + id + '</span><span class="rnm">' + esc(nm) + '</span>' +
+        '<button class="rdel" data-del="' + id + '" aria-label="Remove ' + id + '">✕</button>' +
         '<button class="grip" aria-label="Move ' + id + '. Use the up and down arrow keys, or drag.">' + GRIP + '</button></div>';
     }
     return h + '</div>';
@@ -2511,6 +2516,8 @@ details.fold>*:not(summary){margin-bottom:10px}
   function showView(v, push) {
     ui.view = v; ui.menu = null; ui.renaming = null; ui.confirmDel = null;
     $('mainView').hidden = v !== 'main'; $('editView').hidden = v !== 'edit'; $('settingsView').hidden = v !== 'settings';
+    hideSugg();
+    if (v === 'edit') $('editAdd').appendChild($('addWrap')); else $('mainView').insertBefore($('addWrap'), $('mainView').querySelector('.version'));
     if (v === 'edit') renderEdit();
     if (v === 'settings') { fillCfg(); renderRules(); renderLegend(); renderMinNote(); }
     if (push) { try { history.pushState({ v }, ''); } catch (e) { /* history not available */ } }
@@ -2775,6 +2782,9 @@ details.fold>*:not(summary){margin-bottom:10px}
       r('Approach', 'the runway with the most headwind, then the lowest minima.') +
       ['day', 'police', 'mpt'].map(k => { const b = C.VFR_LIMITS[k]; return r(C.VFR_NAME[k], 'red below ' + b[0].vis + ' m or ' + b[0].cig + ' ft, amber below ' + b[1].vis + ' m or ' + b[1].cig + ' ft, yellow below ' + b[2].vis + ' m or ' + b[2].cig + ' ft, green above. Either value triggers the colour. Wind, approach and alternates are not used.'); }).join('');
   }
+
+  /* ---------- v1.26: remove from the Edit page (with Undo) ---------- */
+  $('editView').addEventListener('click', e => { const d = e.target.closest('.rdel'); if (d) { removeAerodrome(d.dataset.del); renderEdit(); } });
 
   /* ---------- add / settings ---------- */
   function addStation(pickId) {

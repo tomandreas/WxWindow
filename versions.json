@@ -1,7 +1,7 @@
 {
  "files": {
   "index.html": {
-   "current": 14,
+   "current": 15,
    "versions": [
     {
      "v": 1,
@@ -128,6 +128,14 @@
      "note": "The live TAF Timeline as found in the repo on 2026-11-06 (v1.25). Versions 1.23 and 1.24 were never archived.",
      "bytes": 178428,
      "sha": "6ad9c081fe2da33349f53649a32ec0718d74ea63281b0f2d62687c97e7267089"
+    },
+    {
+     "v": 15,
+     "label": "1.27",
+     "file": "index.html",
+     "note": "Aligned with the dashboard TAF Timeline v1.27: remove aerodromes with the X button on the Edit page (with Undo), the add field moves to the Edit page, suggestions close when switching page. Dashboard-only theming left out.",
+     "bytes": 179214,
+     "sha": "71fe068e081bc3fa57710cb6f02aee3fc1da6d1257641e5487571e936e4b91c5"
     }
    ]
   }
