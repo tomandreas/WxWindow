@@ -1,0 +1,135 @@
+{
+ "files": {
+  "index.html": {
+   "current": 14,
+   "versions": [
+    {
+     "v": 1,
+     "label": "1.0",
+     "file": "versions/index.v1.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 47560,
+     "sha": "f915ac415c00b19ae14f9347f69fc1f461fbbdc3bf982d9d5568bfa427784c2d"
+    },
+    {
+     "v": 2,
+     "label": "1.1",
+     "file": "versions/index.v2.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 47564,
+     "sha": "bf88e80a4bb1caff63913aeadbbbac1eb972591b882b8897b790b75f3526aaee"
+    },
+    {
+     "v": 3,
+     "label": "1.2",
+     "file": "versions/index.v3.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 48339,
+     "sha": "9f20af1049dc37972bbd615a89ee2253c8bcc47313383121a0d2ae99db8c3b2e"
+    },
+    {
+     "v": 4,
+     "label": "1.3",
+     "file": "versions/index.v4.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 49669,
+     "sha": "02e72c47830bd9ff27902f0ff6692d979d0ed38b17078f9d40fc8492883453ee"
+    },
+    {
+     "v": 5,
+     "label": "1.4",
+     "file": "versions/index.v5.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 77950,
+     "sha": "62337d542de4450a63f87e780b2c917c71bb0ee4a4191542b500d8fefefab4d5"
+    },
+    {
+     "v": 6,
+     "label": "1.5",
+     "file": "versions/index.v6.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 94867,
+     "sha": "339d7076b7be33f353a241bd6055715ba7d8f64175d5c339319b1bfbf2cfd71a"
+    },
+    {
+     "v": 7,
+     "label": "1.6",
+     "file": "versions/index.v7.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 97066,
+     "sha": "5beb9c6a6d57c679c77f8b1391b1ce32e1ba43ac258fd0525000e9cc6227e7cd"
+    },
+    {
+     "v": 8,
+     "label": "1.8",
+     "file": "versions/index.v8.html",
+     "archived": "2026-10-02",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 96332,
+     "sha": "606031e183fbc50c413268455c0adcde8f95e38be13e2b37260b782727bc3bec"
+    },
+    {
+     "v": 9,
+     "label": "1.15",
+     "file": "versions/index.v9.html",
+     "archived": "2026-10-04",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 124328,
+     "sha": "b776d468627a35560fb99035f7e7f8cde6fc79230f49652d51b74f35a928dd56"
+    },
+    {
+     "v": 10,
+     "label": "1.18",
+     "file": "versions/index.v10.html",
+     "archived": "2026-10-05",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 154526,
+     "sha": "99213fd294450132c8d53bfea750056e557ef542a2b8b2144337f3b7224f8e16"
+    },
+    {
+     "v": 11,
+     "label": "1.19",
+     "file": "versions/index.v11.html",
+     "archived": "2026-10-05",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 155699,
+     "sha": "8e64bbc74891e3d9c54ebcd98343b26fc29943d953d3e5848fc1c1a71e711d58"
+    },
+    {
+     "v": 12,
+     "label": "1.20",
+     "file": "versions/index.v12.html",
+     "archived": "2026-10-05",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 160555,
+     "sha": "566d8fac6b6b1f8e859a67f86997d82d1985ad4c0bd07cd638af45be6baf2fb8"
+    },
+    {
+     "v": 13,
+     "label": "1.22",
+     "file": "versions/index.v13.html",
+     "archived": "2026-10-06",
+     "note": "Archived copy; no change note was recorded.",
+     "bytes": 167483,
+     "sha": "c75ab644d65a3072e5257ffbdf60202b99a04dbbd01be11829920d11ca9b57e0"
+    },
+    {
+     "v": 14,
+     "label": "1.25",
+     "file": "versions/index.v14.html",
+     "archived": "2026-11-06",
+     "note": "The live TAF Timeline as found in the repo on 2026-11-06 (v1.25). Versions 1.23 and 1.24 were never archived.",
+     "bytes": 178428,
+     "sha": "6ad9c081fe2da33349f53649a32ec0718d74ea63281b0f2d62687c97e7267089"
+    }
+   ]
+  }
+ }
+}
