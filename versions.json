@@ -1,7 +1,7 @@
 {
  "files": {
   "index.html": {
-   "current": 15,
+   "current": 16,
    "versions": [
     {
      "v": 1,
@@ -132,10 +132,20 @@
     {
      "v": 15,
      "label": "1.27",
-     "file": "index.html",
+     "file": "versions/index.v15.html",
      "note": "Aligned with the dashboard TAF Timeline v1.27: remove aerodromes with the X button on the Edit page (with Undo), the add field moves to the Edit page, suggestions close when switching page. Dashboard-only theming left out.",
      "bytes": 179214,
-     "sha": "71fe068e081bc3fa57710cb6f02aee3fc1da6d1257641e5487571e936e4b91c5"
+     "sha": "71fe068e081bc3fa57710cb6f02aee3fc1da6d1257641e5487571e936e4b91c5",
+     "archived": "2026-11-17"
+    },
+    {
+     "v": 16,
+     "label": "1.28",
+     "file": "versions/index.v16.html",
+     "archived": "2026-11-17",
+     "note": "Aligned with the dashboard TAF Timeline v1.28: flight time starts at 1:00; departure, flight time and ETA are saved on the device and reset when the departure time has passed or on Clear. The TAF bell (push notification) is dashboard-only and not included here.",
+     "bytes": 180050,
+     "sha": "60eb9fa50bc4bc120a9f04370bd9ad46d4b717e472aa00655e81eb438716daa7"
     }
    ]
   }

@@ -428,9 +428,9 @@ details.fold>*:not(summary){margin-bottom:10px}
   <section class="flight" aria-label="Flight times">
     <div class="tz" id="tz"></div>
     <div class="frow dep unset" id="rowDep"><label for="sDep">Departure</label><span class="fval" id="vDep">--</span><input type="range" id="sDep" step="5"></div>
-    <div class="frow ft unset" id="rowFt"><label for="sFt">Flight time</label><span class="fval" id="vFt">--</span><input type="range" id="sFt" min="30" max="180" step="5" value="60"></div>
+    <div class="frow ft" id="rowFt"><label for="sFt">Flight time</label><span class="fval" id="vFt">1:00</span><input type="range" id="sFt" min="30" max="180" step="5" value="60"></div>
     <div class="frow eta unset" id="rowEta"><label for="sEta">ETA</label><span class="fval" id="vEta">--</span><input type="range" id="sEta" step="5"></div>
-    <div class="fhint"><span id="fHint">Set any two. The third is calculated.</span><button id="fReset">Clear</button></div>
+    <div class="fhint"><span id="fHint">Set departure or ETA. The other is calculated.</span><button id="fReset">Clear</button></div>
   </section>
 
   <div class="sumhead" id="sumHead" hidden><div class="chips" id="chips"></div><div class="sumbtns"><button class="btn small" id="editBtn">Edit</button></div></div>
@@ -447,7 +447,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     </div>
   </div>
 
-  <div class="version">TAF Timeline v1.27</div>
+  <div class="version">TAF Timeline v1.28</div>
 </div>
 
 <div class="wrap" id="editView" hidden>
@@ -1175,7 +1175,17 @@ details.fold>*:not(summary){margin-bottom:10px}
   const disc = {};                           // icao -> { key: raw TAF, idx: [group indexes] } PROB30 groups disregarded
   const wdisc = {};                          // icao -> { key, idx } groups whose wind is ignored (this TAF issue only)
   const ui = { menu: null, edit: null, draft: null, view: 'main', renaming: null, confirmDel: null };
-  const flight = { dep: null, ft: null, eta: null, set: new Set() };
+  // Flight times. Flight time starts at 1:00 and counts as set, so one more value (departure or ETA) gives the third.
+  // Saved on this device (taft.flight) and restored on the next visit, until the departure time has passed: then all three reset.
+  const FT_DEFAULT = 60, FLK = 'taft.flight';
+  const flight = { dep: null, ft: FT_DEFAULT, eta: null, set: new Set(['ft']) };
+  function resetFlight() { flight.dep = flight.eta = null; flight.ft = FT_DEFAULT; flight.set = new Set(['ft']); }
+  (function restoreFlight() {
+    const o = load(FLK, null), now = Math.ceil(Date.now() / (5 * 60e3)) * 5 * 60e3;
+    if (o && [o.dep, o.eta, o.ft].every(Number.isFinite) && o.ft >= 30 && o.ft <= 180 && o.eta === o.dep + o.ft * 60e3 && o.dep >= now) {
+      flight.dep = o.dep; flight.eta = o.eta; flight.ft = o.ft; flight.set = new Set(['dep', 'ft', 'eta']);
+    }
+  })();
   const inspect = {};                        // icao -> time being inspected
   const picked = {};                         // icao -> { gi, key }: the TAF group whose time period is marked on the strips (this TAF issue only)
 
@@ -1240,10 +1250,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     const sDep = $('sDep'), sEta = $('sEta'), sFt = $('sFt');
     sDep.min = 0; sDep.max = SPAN_MIN;
     sEta.min = 30; sEta.max = SPAN_MIN + 180;
-    if (flight.dep != null && flight.dep < base) {   // keep departure from slipping into the past
-      flight.dep = base;
-      if (flight.ft != null && flight.set.size === 3) flight.eta = flight.dep + flight.ft * M;
-    }
+    if (flight.dep != null && flight.dep < base) resetFlight();   // the departure time has passed: blank departure and ETA, flight time back to 1:00
     if (flight.dep != null) sDep.value = (flight.dep - base) / M;
     if (flight.eta != null) sEta.value = (flight.eta - base) / M;
     if (flight.ft != null) sFt.value = flight.ft;
@@ -1254,7 +1261,9 @@ details.fold>*:not(summary){margin-bottom:10px}
     $('rowEta').classList.toggle('unset', flight.eta == null);
     $('rowFt').classList.toggle('unset', flight.ft == null);
     $('fHint').textContent = flight.set.size >= 3 ? 'Linked: moving departure or ETA keeps the flight time.'
-      : flight.set.size === 0 ? 'Set any two. The third is calculated.' : 'Set one more value.';
+      : 'Set departure or ETA. The other is calculated.';
+    if (flight.dep != null && flight.eta != null) save(FLK, { dep: flight.dep, ft: flight.ft, eta: flight.eta });
+    else { try { localStorage.removeItem(FLK); } catch (e) { /* storage blocked */ } }
   }
   // The line you tap on a strip and the TAF line you mark are temporary. They go when the flight times change, on a tap
   // outside the strip and the TAF lines, with Escape, and when you mark something on another card.
@@ -1299,7 +1308,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     drawAll();
   }
   ['dep', 'ft', 'eta'].forEach(w => $({ dep: 'sDep', ft: 'sFt', eta: 'sEta' }[w]).addEventListener('input', () => onSlider(w)));
-  $('fReset').addEventListener('click', () => { clearMarks(); flight.dep = flight.ft = flight.eta = null; flight.set = new Set(); syncFlight(); drawAll(); });
+  $('fReset').addEventListener('click', () => { clearMarks(); resetFlight(); syncFlight(); drawAll(); });
 
   /* ---------- data ---------- */
   // Automatic refresh, fixed (not a setting): when the app is opened or comes back to the front and the data is more
