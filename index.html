@@ -126,6 +126,7 @@ select{font:inherit;font-size:16px;color:inherit}
 .grid2 input{width:100%}
 .minnote{font-size:10.5px;color:var(--muted);margin:-4px 2px 10px}
 .minnote.stale{color:var(--amber)}
+.minnote.v-ok{color:#3fb950} .minnote.v-soon{color:#e8a020} .minnote.v-out{color:#e5484d}
 .warnico{display:inline-block;vertical-align:-3px;margin-left:5px;cursor:pointer;flex:none}
 .legend .warnico{margin-left:0;margin-right:5px}
 
@@ -423,7 +424,7 @@ details.fold>*:not(summary){margin-bottom:10px}
   <div class="advline">Advisory only. <a href="#" id="advLink">See Settings.</a></div>
   <div class="modesw" id="rulesSw" role="radiogroup" aria-label="Flight rules"><button role="radio" data-rules="ifr" aria-checked="true">IFR</button><button role="radio" data-rules="day" aria-checked="false">VFR DAY</button><button role="radio" data-rules="police" aria-checked="false">VFR NIGHT<br>POLICE</button><button role="radio" data-rules="mpt" aria-checked="false">VFR NIGHT<br>MPT</button></div>
   <div class="warn bad" id="minMissing" hidden></div>
-  <div class="minnote stale airacwarn" id="airacWarn" hidden></div>
+  <div class="minnote airacwarn" id="airacWarn" hidden></div>
 
   <section class="flight" aria-label="Flight times">
     <div class="tz" id="tz"></div>
@@ -447,7 +448,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     </div>
   </div>
 
-  <div class="version">TAF Timeline v1.28</div>
+  <div class="version">TAF Timeline v1.29</div>
 </div>
 
 <div class="wrap" id="editView" hidden>
@@ -2325,29 +2326,36 @@ details.fold>*:not(summary){margin-bottom:10px}
   const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const fmtD = s => { const [y, m, d] = s.split('-'); return d + ' ' + MONTHS[+m - 1] + ' ' + y; };
   const dayMs = s => Date.parse(s + 'T00:00:00Z');
+  const fmtDot = s => { const [y, m, d] = s.split('-'); return d + '.' + m + '.' + y; };
   // Is the data in minima.js still the edition in force? Dates come from Avinor's AIRAC plan (may change).
+  // Valid until = the first AIRAC date after the edition in minima.js. Green; amber from 10 days before; red once it has passed.
+  // A published AIP change is only information (green): the new data can only be loaded on the day it takes effect.
   function airacStatus() {
     const list = (AERO_DATA.airacList || []).slice().sort((x, y) => (x.e < y.e ? -1 : 1));
-    if (!list.length) return { text: 'AIRAC dates are not in minima.js, so the data age cannot be checked.', warn: false };
+    if (!list.length) return { text: 'AIRAC dates are not in minima.js, so the data age cannot be checked.', lvl: 'soon', top: 'Minima: AIRAC dates missing in minima.js.' };
     const now = Date.now(), ed = AERO_DATA.airac;
-    const cur = list.filter(x => dayMs(x.e) <= now).pop();
-    const next = list.find(x => dayMs(x.e) > now);
-    if (cur && cur.e > ed) return { text: 'AIP changed ' + fmtD(cur.e) + ' (AMDT ' + cur.a + '). These minima are from AIRAC ' + ed + ' and may be out of date. Replace minima.js.', short: 'AIP changed ' + fmtD(cur.e) + '. Minima may be out of date: replace minima.js.', warn: true };
-    if (next && now >= dayMs(next.p)) return { text: 'AIP change ' + fmtD(next.e) + ' (AMDT ' + next.a + ') was published ' + fmtD(next.p) + '. Update minima.js before it takes effect.', short: 'AIP change ' + fmtD(next.e) + ' is published. Update minima.js before it takes effect.', warn: true };
-    if (next) return { text: 'Current. Next AIP change ' + fmtD(next.e) + ', published ' + fmtD(next.p) + ' (Avinor plan, may change).', warn: false };
-    return { text: 'Current as far as the AIRAC list goes. It has no later date, so it needs updating.', warn: false };
+    const end = list.find(x => x.e > ed);
+    if (!end) return { text: 'Current as far as the AIRAC list goes. It has no later date, so it needs updating.', lvl: 'soon', top: 'Minima AIRAC ' + ed + ': no later AIRAC date in minima.js.' };
+    const endMs = dayMs(end.e), valid = 'Minima valid until ' + fmtDot(end.e);
+    if (now >= endMs) return { text: 'AIP changed ' + fmtD(end.e) + ' (AMDT ' + end.a + '). These minima are from AIRAC ' + ed + ' and are out of date. Replace minima.js.', lvl: 'out', top: valid + '. Out of date: replace minima.js.' };
+    const left = Math.ceil((endMs - now) / 864e5);
+    const lvl = now >= endMs - 10 * 864e5 ? 'soon' : 'ok';
+    const top = valid + (lvl === 'soon' ? ' (' + left + (left === 1 ? ' day)' : ' days)') : '');
+    if (now >= dayMs(end.p)) return { text: 'AIP change ' + fmtD(end.e) + ' (AMDT ' + end.a + ') was published ' + fmtD(end.p) + '. Update minima.js when it takes effect.', lvl, top };
+    return { text: 'Current. Next AIP change ' + fmtD(end.e) + ', published ' + fmtD(end.p) + ' (Avinor plan, may change).', lvl, top };
   }
   function renderMinNote() {
     $('minMissing').hidden = !(dataMissing || dataSchemaBad);
     $('minMissing').textContent = dataMissing ? 'minima.js did not load, so there are no approach minima or MSA. Check that minima.js is in the repo next to index.html.' : 'minima.js is not the version this page expects. Replace it with the matching file.';
     const el = $('minNote'), el2 = $('airacNote'), wa = $('airacWarn');
     if (dataMissing) { el.textContent = 'No approach minima loaded.'; el.className = 'minnote stale'; el2.textContent = ''; wa.hidden = true; return; }
-    el.textContent = 'Approach minima and MSA: AIP, AIRAC ' + AERO_DATA.airac + ' (DH floor 200 ft, RVR by DH and approach lights, highest MSA).';
+    const sup = (AERO_DATA.sup || []).length ? ', incl. ' + AERO_DATA.sup.join(', ') : '';
+    el.textContent = 'Approach minima and MSA: AIP, AIRAC ' + AERO_DATA.airac + sup + ' (DH floor 200 ft, RVR by DH and approach lights, highest MSA).';
     el.className = 'minnote';
     const st = airacStatus();
     el2.textContent = st.text;
-    el2.className = 'minnote' + (st.warn ? ' stale' : '');
-    wa.hidden = !st.warn; wa.textContent = st.warn ? st.short : '';
+    el2.className = 'minnote v-' + st.lvl;
+    wa.hidden = false; wa.textContent = st.top; wa.className = 'minnote airacwarn v-' + st.lvl;
   }
   window.__airac = airacStatus;
   function renderLegend() {

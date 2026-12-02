@@ -1,7 +1,7 @@
 {
  "files": {
   "index.html": {
-   "current": 16,
+   "current": 17,
    "versions": [
     {
      "v": 1,
@@ -146,6 +146,15 @@
      "note": "Aligned with the dashboard TAF Timeline v1.28: flight time starts at 1:00; departure, flight time and ETA are saved on the device and reset when the departure time has passed or on Clear. The TAF bell (push notification) is dashboard-only and not included here.",
      "bytes": 180050,
      "sha": "60eb9fa50bc4bc120a9f04370bd9ad46d4b717e472aa00655e81eb438716daa7"
+    },
+    {
+     "v": 17,
+     "label": "1.29",
+     "file": "versions/index.v17.html",
+     "archived": "2026-12-02",
+     "note": "Aligned with the dashboard TAF Timeline v1.29: minima.js updated to AIRAC 06/2026 with the 2027 AIRAC dates and AIP AIRAC SUP 52/2026 (LPV restrictions); \"Minima valid until DD.MM.YYYY\" line in green, amber from 10 days before, red once passed.",
+     "bytes": 180749,
+     "sha": "a3170abbd654d2bac8bf9a0c75cb64a0e7b237a96e5befdf72c6c01769397526"
     }
    ]
   }
