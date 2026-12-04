@@ -1,7 +1,7 @@
 {
  "files": {
   "index.html": {
-   "current": 17,
+   "current": 18,
    "versions": [
     {
      "v": 1,
@@ -155,6 +155,15 @@
      "note": "Aligned with the dashboard TAF Timeline v1.29: minima.js updated to AIRAC 06/2026 with the 2027 AIRAC dates and AIP AIRAC SUP 52/2026 (LPV restrictions); \"Minima valid until DD.MM.YYYY\" line in green, amber from 10 days before, red once passed.",
      "bytes": 180749,
      "sha": "a3170abbd654d2bac8bf9a0c75cb64a0e7b237a96e5befdf72c6c01769397526"
+    },
+    {
+     "v": 18,
+     "label": "1.30",
+     "file": "versions/index.v18.html",
+     "archived": "2026-12-04",
+     "note": "Aligned with the dashboard TAF Timeline v1.30: TAF change groups per OM Amendment 33 (8.1.8.3.5-6): Disregard button on PROB30/PROB40 TEMPO (any weather) and on TEMPO, PROB30 and PROB40 groups whose weather is only showers or thunderstorms (SH, TS, also VCSH/VCTS; SQ, FC, GR, GS); a group with persistent weather or no weather code always counts (a plain PROB30 with fog or mist can no longer be disregarded). Tag \"n groups disregarded\"; group notes and Settings > Rules describe BECMG, TEMPO/PROB and PROB TEMPO handling.",
+     "bytes": 182202,
+     "sha": "b0d707a3c8e72e5cbdc63270d93d54a321f1718a02ddc9ddf49294989646c3c0"
     }
    ]
   }
