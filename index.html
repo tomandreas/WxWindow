@@ -448,7 +448,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     </div>
   </div>
 
-  <div class="version">TAF Timeline v1.31</div>
+  <div class="version">TAF Timeline v1.32</div>
 </div>
 
 <div class="wrap" id="editView" hidden>
@@ -2228,7 +2228,7 @@ details.fold>*:not(summary){margin-bottom:10px}
     if (!m.vfr) h += editorHTML(id);
     if (m.metar) {
       const ob = obsMs(s), old = ob && Date.now() - ob > 30 * M;
-      h += '<div class="metar"><div class="lbl new"><span class="c2">METAR</span><span class="sm' + (old ? ' stale' : '') + '">' + (ob ? 'obs ' + ago(ob) : esc(m.metar.time || '')) + '</span></div>';
+      h += '<div class="metar"><div class="lbl new"><span class="c2">METAR</span><span class="sm' + (old ? ' stale' : '') + '">' + (ob ? 'obs ' + ago(ob) : esc(m.metar.time || '')) + (s.metarSource ? ' · ' + esc(s.metarSource) : '') + '</span></div>';
       h += metarHTML(m) + '</div>';
     }
     if (m.col) h += '<div class="tl"><canvas data-id="' + id + '" aria-label="TAF timeline for ' + id + '"></canvas><div class="readout"></div></div>';

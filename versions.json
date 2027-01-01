@@ -1,7 +1,7 @@
 {
  "files": {
   "index.html": {
-   "current": 19,
+   "current": 20,
    "versions": [
     {
      "v": 1,
@@ -173,6 +173,15 @@
      "note": "Aligned with the dashboard TAF Timeline v1.31: Civil twilight lines: an amber line with a dark edge marks the start and end of civil twilight (sun 6 deg below the horizon) at each aerodrome on the card strips and the thin summary strips (NOAA sun formula, about 1 min accuracy; none on a day without a crossing). Position fallback for 12 Norwegian codes with weather at MET Norway but no NOAA position (ENJA, ENUH, ENDP, ENQJ, ENQM, ENUB, ENUD, ENUN, ENUS, ENWA, ENWG, ENXW). Legend note updated.",
      "bytes": 185165,
      "sha": "104b8e970d62649395bdf528ca39529b42a2d01adac96ee7f46950ea20cf1801"
+    },
+    {
+     "v": 20,
+     "label": "1.32",
+     "file": "versions/index.v20.html",
+     "archived": "2027-01-01",
+     "note": "Aligned with the dashboard TAF Timeline v1.41 (weather source only): api/wx.js asks NOAA and MET Norway for every Norwegian aerodrome and uses the newest TAF and the newest METAR, each on its own (NOAA had missed the ENBR amendment 011252Z); either source can fail alone. The METAR line shows its source.",
+     "bytes": 185218,
+     "sha": "ac32569ca1d45b6d8c4d4c253562cc76ef79c47e8600bbfcd17efc8f75288226"
     }
    ]
   }
