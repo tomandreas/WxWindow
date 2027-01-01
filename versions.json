@@ -1,7 +1,7 @@
 {
  "files": {
   "index.html": {
-   "current": 20,
+   "current": 21,
    "versions": [
     {
      "v": 1,
@@ -182,6 +182,15 @@
      "note": "Aligned with the dashboard TAF Timeline v1.41 (weather source only): api/wx.js asks NOAA and MET Norway for every Norwegian aerodrome and uses the newest TAF and the newest METAR, each on its own (NOAA had missed the ENBR amendment 011252Z); either source can fail alone. The METAR line shows its source.",
      "bytes": 185218,
      "sha": "ac32569ca1d45b6d8c4d4c253562cc76ef79c47e8600bbfcd17efc8f75288226"
+    },
+    {
+     "v": 21,
+     "label": "1.33",
+     "file": "versions/index.v21.html",
+     "archived": "2027-01-01",
+     "note": "Aligned with the dashboard TAF Timeline v1.42 (weather source only): api/wx.js: MET Norway is the main source for every aerodrome, NOAA is asked at the same time and used when newer or when MET Norway has nothing (waits 3 s for it, up to 15 s when needed).",
+     "bytes": 185218,
+     "sha": "4c17b459f1380d60afb7fe44ba2ef24424beb99278c6063432be92613f2d7add"
     }
    ]
   }
